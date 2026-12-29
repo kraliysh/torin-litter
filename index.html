@@ -7,13 +7,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --rose: #ff5c8d;
-      --rose-light: #ffb3c6;
-      --glass: rgba(18, 16, 28, 0.62);
-      --border: rgba(255, 255, 255, 0.22);
+      --rose: #e14b7a;
+      --rose-deep: #8b1e48;
+      --rose-soft: #f7b2c8;
+      --glass: rgba(16, 13, 27, 0.66);
+      --border: rgba(255, 255, 255, 0.2);
       --text: #fff7fa;
       --paper: #fff9fb;
-      --ink: #2b1628;
+      --ink: #291426;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -21,7 +22,7 @@
     body {
       min-height: 100vh;
       font-family: 'Vazirmatn', system-ui, sans-serif;
-      background: radial-gradient(circle at 75% 18%, #272246 0%, #120f24 55%, #090712 100%);
+      background: radial-gradient(circle at 75% 18%, #251f42 0%, #110d22 58%, #07050f 100%);
       color: var(--text);
       display: grid;
       place-items: center;
@@ -43,7 +44,7 @@
       position: fixed;
       top: 18px;
       left: 18px;
-      z-index: 40;
+      z-index: 50;
       width: 46px;
       height: 46px;
       border-radius: 50%;
@@ -70,17 +71,8 @@
       overflow-y: auto;
     }
 
-    .emoji-hero {
-      font-size: 46px;
-      line-height: 1.2;
-      margin-bottom: 14px;
-    }
-
-    .sub {
-      color: #f3d7e3;
-      font-size: 14px;
-      margin-bottom: 18px;
-    }
+    .emoji-hero { font-size: 46px; line-height: 1.2; margin-bottom: 14px; }
+    .sub { color: #f3d7e3; font-size: 14px; margin-bottom: 18px; }
 
     .pin-input {
       width: 100%;
@@ -105,211 +97,218 @@
       font-size: 16px;
       font-weight: 700;
       cursor: pointer;
-      background: linear-gradient(135deg, var(--rose), #ff85a1);
+      background: linear-gradient(135deg, var(--rose), #f28aa9);
       color: #fff;
-      box-shadow: 0 8px 24px rgba(255, 92, 141, 0.35);
-      transition: transform 0.2s ease;
+      box-shadow: 0 10px 26px rgba(225, 75, 122, 0.35);
+      transition: transform 0.2s ease, opacity 0.3s ease;
     }
 
     .btn:active { transform: scale(0.97); }
-
-    .error {
-      color: #ff9ebb;
-      font-size: 13px;
-      min-height: 20px;
-      margin-top: 8px;
-    }
-
+    .error { color: #ff9ebb; font-size: 13px; min-height: 20px; margin-top: 8px; }
     .hidden { display: none !important; }
 
-    .envelope-top {
-      width: 150px;
-      height: 82px;
-      margin: 0 auto 16px;
-      background: linear-gradient(180deg, #ff7aa2, #e54b7a);
-      clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
-      border-radius: 12px 12px 0 0;
+    /* زەرفی داخراو و کردنەوەی نەرم */
+    .envelope-stage {
+      position: relative;
+      z-index: 10;
+      width: min(440px, 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
     }
 
-    .letter-box {
+    .envelope-wrap {
+      position: relative;
+      width: min(360px, 92vw);
+      height: 230px;
+      perspective: 1200px;
+      cursor: pointer;
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      background: linear-gradient(160deg, #5d1b36, #320d1d);
+      border: 1px solid rgba(255, 214, 228, 0.25);
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .paper-sheet {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 14px;
+      height: 196px;
       background: var(--paper);
       color: var(--ink);
-      border-radius: 24px;
-      padding: 26px 20px;
-      line-height: 2;
-      font-size: 17px;
+      border-radius: 18px;
+      padding: 22px 18px;
+      text-align: center;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      transform: translateY(0);
+      opacity: 0.92;
+      transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .envelope-wrap.open .paper-sheet {
+      transform: translateY(-138px);
+      height: auto;
+      min-height: 270px;
+      opacity: 1;
+      z-index: 6;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.42);
+    }
+
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      background: linear-gradient(180deg, #9d2b57, #6d1839);
+      clip-path: polygon(0 36%, 50% 68%, 100% 36%, 100% 100%, 0 100%);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 132px;
+      background: linear-gradient(180deg, #c64576, #872047);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .envelope-wrap.open .envelope-flap {
+      transform: rotateX(175deg);
+      z-index: 1;
+    }
+
+    .envelope-hint {
+      font-size: 14px;
+      color: #f6dbe6;
+      letter-spacing: 0.4px;
+      opacity: 0.92;
+      transition: opacity 0.4s ease;
+    }
+
+    .letter-lines {
+      line-height: 1.95;
+      font-size: 16.5px;
     }
 
     .letter-sign {
-      margin-top: 16px;
+      margin-top: 14px;
       font-weight: 700;
       color: #7c2d52;
     }
 
+    .letter-extras {
+      width: 100%;
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: opacity 0.7s ease 0.55s, transform 0.7s ease 0.55s;
+    }
+
+    .envelope-stage.revealed .letter-extras {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
     .counter-box {
-      margin-top: 18px;
-      background: rgba(255, 255, 255, 0.07);
+      background: var(--glass);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 16px 12px;
+      padding: 15px 12px;
+      backdrop-filter: blur(12px);
+      margin-bottom: 14px;
     }
 
-    .counter-title {
-      font-size: 14px;
-      color: #f6dbe6;
-      margin-bottom: 12px;
-    }
+    .counter-title { font-size: 13.5px; color: #f6dbe6; margin-bottom: 10px; }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .tile { background: rgba(0, 0, 0, 0.28); border-radius: 14px; padding: 9px 4px; }
+    .tile strong { display: block; font-size: 17px; color: #fff; }
+    .tile span { font-size: 11.5px; color: #e4bfd0; }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-    }
-
-    .tile {
-      background: rgba(0, 0, 0, 0.28);
-      border-radius: 14px;
-      padding: 10px 4px;
-    }
-
-    .tile strong {
-      display: block;
-      font-size: 18px;
-      color: #fff;
-    }
-
-    .tile span {
-      font-size: 12px;
-      color: #e4bfd0;
-    }
-
-    .single-action {
-      margin-top: 18px;
-    }
-
-    /* دیمەنی گوڵە سریدییەکە (3D Flower Scene) */
+    /* سڵایدی گوڵە 3Dـی گەورە و شیک + ١٤٠ زمان */
     #flowerScreen {
       position: fixed;
       inset: 0;
       z-index: 30;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: radial-gradient(circle at center, #26102e 0%, #0d0614 70%, #050208 100%);
-      perspective: 1100px;
+      background: radial-gradient(circle at center, #2a102b 0%, #120718 62%, #06020a 100%);
+      perspective: 1400px;
       overflow: hidden;
     }
 
-    .flower-stage {
-      width: 300px;
-      height: 300px;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transform-style: preserve-3d;
-      animation: zoomFromFront 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    @keyframes zoomFromFront {
-      0% {
-        transform: translateZ(750px) scale(2.8) rotateY(-45deg);
-        opacity: 0;
-      }
-      20% {
-        opacity: 1;
-      }
-      100% {
-        transform: translateZ(0px) scale(1) rotateY(0deg);
-        opacity: 1;
-      }
-    }
-
-    .flower-3d {
-      width: 240px;
-      height: 240px;
-      position: relative;
-      transform-style: preserve-3d;
-      animation: spinFlower 16s linear infinite;
-    }
-
-    @keyframes spinFlower {
-      0% { transform: rotateX(22deg) rotateY(0deg); }
-      100% { transform: rotateX(22deg) rotateY(360deg); }
-    }
-
-    .petal {
+    .lang-orbit {
       position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 118px;
-      height: 68px;
-      margin-left: -59px;
-      margin-top: -34px;
-      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
-      background: linear-gradient(135deg, rgba(255, 75, 130, 0.92), rgba(255, 165, 195, 0.85));
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      box-shadow: 0 0 22px rgba(255, 92, 141, 0.55), inset 0 0 18px rgba(255, 255, 255, 0.3);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 4px;
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
-      backface-visibility: visible;
-    }
-
-    .flower-core {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 44px;
-      height: 44px;
-      margin-left: -22px;
-      margin-top: -22px;
+      width: min(94vw, 680px);
+      height: min(94vw, 680px);
       border-radius: 50%;
-      background: radial-gradient(circle, #fff7b2, #ffca3a 60%, #e07a5f);
-      box-shadow: 0 0 30px #ffd166, 0 0 60px rgba(255, 92, 141, 0.7);
-      transform: translateZ(18px);
+      animation: orbitSpin 55s linear infinite;
+      pointer-events: none;
     }
 
-    .toren-wrapper {
-      margin-top: 26px;
-      text-align: center;
+    @keyframes orbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .lang-word {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      font-size: 11px;
+      color: rgba(255, 224, 236, 0.72);
+      white-space: nowrap;
+      text-shadow: 0 0 10px rgba(242, 112, 156, 0.45);
+      transform-origin: center;
+    }
+
+    .rose-3d-wrap {
+      position: relative;
       z-index: 35;
-      padding: 0 16px;
-      animation: fadeUpText 2.8s ease forwards;
-      opacity: 0;
+      width: min(76vw, 370px);
+      height: min(76vw, 370px);
+      transform-style: preserve-3d;
+      animation: roseEnter 2.1s cubic-bezier(0.16, 1, 0.3, 1) forwards, roseFloat 14s ease-in-out 2.1s infinite;
     }
 
-    @keyframes fadeUpText {
-      0%, 45% { opacity: 0; transform: translateY(24px); }
-      100% { opacity: 1; transform: translateY(0); }
+    @keyframes roseEnter {
+      0% { transform: scale(0.35) rotateX(45deg) rotateY(-35deg); opacity: 0; }
+      100% { transform: scale(1.06) rotateX(14deg) rotateY(0deg); opacity: 1; }
     }
 
-    .toren-name {
-      font-size: 48px;
-      font-weight: 700;
-      letter-spacing: 5px;
-      color: #fff;
-      text-shadow:
-        0 0 12px rgba(255, 92, 141, 0.9),
-        0 0 28px rgba(255, 179, 198, 0.75);
-      direction: ltr;
+    @keyframes roseFloat {
+      0%, 100% { transform: scale(1.06) rotateX(14deg) rotateY(-18deg); }
+      50% { transform: scale(1.1) rotateX(22deg) rotateY(18deg); }
     }
 
-    .love-langs-ribbon {
-      margin-top: 10px;
-      max-width: 360px;
-      font-size: 13px;
-      line-height: 1.9;
-      color: #ffd6e4;
-      text-shadow: 0 0 8px rgba(255, 92, 141, 0.6);
+    .rose-petal {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      border-radius: 65% 65% 42% 42% / 80% 80% 25% 25%;
+      transform-origin: 50% 92%;
+      box-shadow:
+        inset 0 -16px 26px rgba(56, 6, 26, 0.65),
+        inset 0 10px 18px rgba(255, 210, 226, 0.35),
+        0 10px 26px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 214, 229, 0.22);
     }
 
     #yt-player {
@@ -326,7 +325,7 @@
   <button class="audio-btn" id="audioBtn" title="دەنگ">🔇</button>
   <div id="yt-player"></div>
 
-  <!-- ١. شاشەی قفڵ و کۆد -->
+  <!-- ١. شاشەی کۆد -->
   <section class="card" id="lockScreen">
     <div class="emoji-hero">✨🌸🌙</div>
     <p class="sub">کۆدی نهێنی بنووسە بۆ کردنەوەی نامەکە</p>
@@ -335,50 +334,50 @@
     <div class="error" id="pinError"></div>
   </section>
 
-  <!-- ٢. شاشەی نامەکە (تەنها یەک دوگمەی دواتر) -->
-  <section class="card hidden" id="letterScreen">
-    <div class="envelope-top"></div>
-    <div class="letter-box">
-      <p>لەگەڵ هاتنی ساڵی نوێ</p>
-      <p>ئەوەی دڵخۆشم دەکات بوون و مانەوەی تۆیە</p>
-      <p>هیوادارم هەمیشە بەو شێوە جوان و بەهێز و ئازیزە بمێنیتەوە و بتبینم</p>
-      <div class="letter-sign">زۆر تایبەتیت تۆرینی دڵ و ڕۆح 🤍✨</div>
-    </div>
-
-    <div class="counter-box">
-      <div class="counter-title">لە ٢٨/٨/٢٠٢٣ـەوە تا ئێستا</div>
-      <div class="grid">
-        <div class="tile"><strong id="days">0</strong><span>ڕۆژ</span></div>
-        <div class="tile"><strong id="hours">0</strong><span>کاتژمێر</span></div>
-        <div class="tile"><strong id="minutes">0</strong><span>خولەک</span></div>
-        <div class="tile"><strong id="seconds">0</strong><span>چرکە</span></div>
+  <!-- ٢. زەرفی داخراو و هاتنەدەرەوەی وەرەقە -->
+  <section class="envelope-stage hidden" id="envelopeStage">
+    <div class="envelope-wrap" id="envelopeWrap" title="دەست لێ بدە بۆ کردنەوەی نامەکە">
+      <div class="envelope-back"></div>
+      <div class="paper-sheet">
+        <div class="letter-lines">
+          <p>لەگەڵ هاتنی ساڵی نوێ</p>
+          <p>ئەوەی دڵخۆشم دەکات بوون و مانەوەی تۆیە</p>
+          <p>هیوادارم هەمیشە بەو شێوە جوان و بەهێز و ئازیزە بمێنیتەوە و بتبینم</p>
+          <div class="letter-sign">زۆر تایبەتیت تۆرینی دڵ و ڕۆح 🤍✨</div>
+        </div>
       </div>
+      <div class="envelope-pocket"></div>
+      <div class="envelope-flap"></div>
     </div>
 
-    <div class="single-action">
+    <div class="envelope-hint" id="envelopeHint">دەست لە زەرفەکە بدە تا بە نەرمی بکرێتەوە</div>
+
+    <div class="letter-extras">
+      <div class="counter-box">
+        <div class="counter-title">لە ٢٨/٨/٢٠٢٣ـەوە تا ئێستا</div>
+        <div class="grid">
+          <div class="tile"><strong id="days">0</strong><span>ڕۆژ</span></div>
+          <div class="tile"><strong id="hours">0</strong><span>کاتژمێر</span></div>
+          <div class="tile"><strong id="minutes">0</strong><span>خولەک</span></div>
+          <div class="tile"><strong id="seconds">0</strong><span>چرکە</span></div>
+        </div>
+      </div>
       <button class="btn" id="nextBtn">دواتر</button>
     </div>
   </section>
 
-  <!-- ٣. شاشەی گوڵە 3Dـەکە و ناوی Toren -->
+  <!-- ٣. سڵایدی گوڵە 3Dـی گەورە بە ١٤٠ زمان (بێ هیچ نووسین و شتێکی ژێرەوە) -->
   <section id="flowerScreen" class="hidden">
-    <div class="flower-stage">
-      <div class="flower-3d" id="flower3d">
-        <div class="flower-core"></div>
-      </div>
-    </div>
-    <div class="toren-wrapper">
-      <div class="toren-name">Toren</div>
-      <div class="love-langs-ribbon">
-        خۆشم دەوێی • I love you • Seni seviyorum • أحبك • Je t'aime • Te amo • Ti amo • Ich liebe dich • Eu te amo • 愛してる • 사랑해 • 我爱你 • Я тебя люблю • Σ'αγαπώ
-      </div>
-    </div>
+    <div class="lang-orbit" id="langOrbit"></div>
+    <div class="rose-3d-wrap" id="rose3d"></div>
   </section>
 
   <script>
     const PIN = '280823';
     const lockScreen = document.getElementById('lockScreen');
-    const letterScreen = document.getElementById('letterScreen');
+    const envelopeStage = document.getElementById('envelopeStage');
+    const envelopeWrap = document.getElementById('envelopeWrap');
+    const envelopeHint = document.getElementById('envelopeHint');
     const flowerScreen = document.getElementById('flowerScreen');
     const pinInput = document.getElementById('pinInput');
     const pinError = document.getElementById('pinError');
@@ -411,54 +410,101 @@
         audioBtn.textContent = '🔇';
       }
     }
-
     audioBtn.addEventListener('click', () => toggleAudio(false));
 
-    // کردنەوەی کۆدەکە
+    // کردنەوەی کۆد -> پیشاندانی زەرفی داخراو
     function unlock() {
       if (pinInput.value.trim() === PIN) {
         pinError.textContent = '';
         lockScreen.classList.add('hidden');
-        letterScreen.classList.remove('hidden');
+        envelopeStage.classList.remove('hidden');
         toggleAudio(true);
       } else {
         pinError.textContent = 'کۆدەکە هەڵەیە، دووبارە هەوڵ بدە.';
       }
     }
-
     document.getElementById('unlockBtn').addEventListener('click', unlock);
     pinInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') unlock(); });
 
-    // دروستکردنی پەڕەکانی گوڵە سریدییەکە بە زمانە جیاوازەکان
-    const lovePhrases = [
-      'خۆشم دەوێی',
-      'I love you',
-      'Seni seviyorum',
-      'أحبك',
-      "Je t'aime",
-      'Te amo',
-      'Ti amo',
-      'Ich liebe dich',
-      'Eu te amo',
-      '愛してる',
-      '사랑해',
-      '我爱你'
-    ];
-
-    const flower3d = document.getElementById('flower3d');
-    lovePhrases.forEach((phrase, i) => {
-      const petal = document.createElement('div');
-      petal.className = 'petal';
-      const angle = (360 / lovePhrases.length) * i;
-      const tilt = i % 2 === 0 ? 28 : 48;
-      petal.style.transform = `rotateZ(${angle}deg) translateX(68px) rotateY(${tilt}deg)`;
-      petal.textContent = phrase;
-      flower3d.appendChild(petal);
+    // کردنەوەی نەرمی زەرف و هاتنەدەرەوەی وەرەقە
+    let opened = false;
+    envelopeWrap.addEventListener('click', () => {
+      if (opened) return;
+      opened = true;
+      envelopeWrap.classList.add('open');
+      envelopeHint.style.opacity = '0';
+      setTimeout(() => {
+        envelopeStage.classList.add('revealed');
+      }, 650);
     });
 
-    // دوگمەی دواتر -> پیشاندانی گوڵە سریدییەکە
+    // دروستکردنی گوڵی 3Dـی چیندار و شیک
+    const rose3d = document.getElementById('rose3d');
+    const layers = [
+      { count: 14, w: 195, h: 190, radius: 74, tilt: 68, z: 6,  c1: '#8a143c', c2: '#cf3b6e' },
+      { count: 11, w: 162, h: 165, radius: 54, tilt: 54, z: 24, c1: '#a61b4b', c2: '#e45887' },
+      { count: 8,  w: 130, h: 140, radius: 34, tilt: 38, z: 42, c1: '#c4275b', c2: '#f382a8' },
+      { count: 5,  w: 96,  h: 112, radius: 16, tilt: 20, z: 60, c1: '#dc3b70', c2: '#ffabc6' }
+    ];
+
+    layers.forEach((layer, li) => {
+      for (let i = 0; i < layer.count; i++) {
+        const petal = document.createElement('div');
+        petal.className = 'rose-petal';
+        const angle = (360 / layer.count) * i + li * 19;
+        petal.style.width = `${layer.w}px`;
+        petal.style.height = `${layer.h}px`;
+        petal.style.marginLeft = `${-layer.w / 2}px`;
+        petal.style.marginTop = `${-layer.h * 0.85}px`;
+        petal.style.background = `linear-gradient(180deg, ${layer.c2} 0%, ${layer.c1} 85%)`;
+        petal.style.zIndex = `${10 + li}`;
+        petal.style.transform =
+          `rotateZ(${angle}deg) translateY(${-layer.radius}px) translateZ(${layer.z}px) rotateX(${layer.tilt}deg)`;
+        rose3d.appendChild(petal);
+      }
+    });
+
+    // ١٤٠ دەربڕینی "خۆشم دەوێی" بە زمانە جیاوازەکان لە هەڵقەی دەوری گوڵەکە
+    const baseLoves = [
+      'خۆشم دەوێی', 'I love you', 'Seni seviyorum', 'أحبك', "Je t'aime", 'Te amo', 'Ti amo',
+      'Ich liebe dich', 'Eu te amo', '愛してる', '사랑해', '我爱你', 'Я тебя люблю', "Σ'αγαπώ",
+      'Ik hou van jou', 'Jag älskar dig', 'Jeg elsker dig', 'Kocham cię', 'Miluji tě', 'Szeretlek',
+      'Te iubesc', 'Volim te', 'Ti ljubim', 'Mīlu tevi', 'Myliu tave', 'Aš tave myliu', 'Aloha au iā ʻoe',
+      'Ndagukunda', 'Nakupenda', 'Ek is lief vir jou', 'Ke a go rata', 'Ngiyakuthanda', 'Men seni sevaman',
+      'Men seni süýýärin', 'Seni söýýän', 'Mən səni sevirəm', 'Me qen ti', 'Të dua', 'Te quiero',
+      'Mahal kita', 'Aku cinta kamu', 'Saya sayang kamu', 'Anh yêu em', 'Phom rak khun', 'Chan rak khun',
+      'Main tumse pyaar karta hoon', 'Nannu ninnu premisthunnanu', 'Naan unnai kaadhalikkiren',
+      'Ami tomake bhalobashi', 'Hu tne prem karu chu', 'Me tuma prem korta', 'Tumi mok bhal pao',
+      'Ma taa mayaa gartha', 'Maile timilai maya garchu', 'Mama oyata adarei', 'Minä rakastan sinua',
+      'Jeg elsker deg', 'Ég elska þig', 'Tá grá agam duit', 'Rwy’n dy garu di', 'Tha gaol agam ort',
+      'Ina son ki', 'Ana bhebak', 'Bhebbak', 'Bahebak', 'Nhebbek', 'Nhabek', 'Nihibak', 'Bahibak',
+      'Mabuhay ka', 'Kimi ga suki', 'Daisuki', 'Wo ai ni', 'Ni hao ai ni', 'Aroha nui', 'Kia ora',
+      'Ngiyakuthanda', 'Ke a rata', 'Ke a o rata', 'Ka o rata', 'Ndiyakuthanda', 'Ndinokuda',
+      'Ndinokudana', 'Ndakuda', 'Ke a go rata', 'I love ya', 'Love ya', 'Te amo mucho', 'Je t’adore',
+      'Ti voglio bene', 'Amo-te', 'Ich hab dich lieb', 'S’agapo', 'Maite zaitut', 'Estimo-te',
+      'Te estimo', 'Mi amas vin', 'Sayan ka', 'Aishiteru', 'Saranghaeyo', 'Wo ai ni', 'Ya lyublyu tebya',
+      'T’estimo', 'B’chika', 'Z’chika', 'K’chika', 'Te quero mucho', 'Adoro-te', 'Je t’aime fort',
+      'Ti amo tanto', 'Mahal na mahal kita', 'Aku sayang kamu', 'Khang ma', 'Chhan rak thoe',
+      'Main tumse mohabbat karta hoon', 'Tujhse pyaar hai', 'Njaan ninne snehikkunnu', 'Naanu ninnannu preethisuthene',
+      'Mi love you', 'Mi luv yuh', 'Me gusta tu', 'Amor mio', 'Mon amour', 'Amore mio', 'Meu amor',
+      'Mein pyar', 'Dilbar', 'Janam', 'Qalb', 'Rooh', 'Ashiq', 'Ishq', 'Siyah', 'Noor', 'Mehr',
+      'Hez dikim', 'Ez ji te hez dikim', 'Te hez dikim', 'Rindam', 'Canam', 'Xweşiya min', 'Dilê min'
+    ];
+
+    const langOrbit = document.getElementById('langOrbit');
+    const totalLangs = 140;
+    for (let i = 0; i < totalLangs; i++) {
+      const el = document.createElement('span');
+      el.className = 'lang-word';
+      el.textContent = baseLoves[i % baseLoves.length];
+      const deg = (360 / totalLangs) * i;
+      const ringOffset = i % 2 === 0 ? -47 : -51;
+      el.style.transform = `translate(-50%, -50%) rotate(${deg}deg) translateY(${ringOffset}%)`;
+      langOrbit.appendChild(el);
+    }
+
     document.getElementById('nextBtn').addEventListener('click', () => {
-      letterScreen.classList.add('hidden');
+      envelopeStage.classList.add('hidden');
       flowerScreen.classList.remove('hidden');
     });
 
@@ -502,7 +548,6 @@
 
     function draw(t) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-
       stars.forEach((s) => {
         const alpha = 0.35 + 0.65 * Math.abs(Math.sin(t * 0.0015 + s.a * 6));
         ctx.fillStyle = `rgba(255,255,255,${alpha})`;
