@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>تۆرینی دڵم 🥹🤍</title>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <title>تۆرینی دڵ و ڕۆح 🤍✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --rose: #ff5c8d;
       --rose-light: #ffb3c6;
-      --glass: rgba(18, 10, 28, 0.58);
+      --glass: rgba(18, 16, 28, 0.62);
       --border: rgba(255, 255, 255, 0.22);
       --text: #fff7fa;
       --paper: #fff9fb;
@@ -21,15 +21,16 @@
     body {
       min-height: 100vh;
       font-family: 'Vazirmatn', system-ui, sans-serif;
+      background: radial-gradient(circle at 75% 18%, #272246 0%, #120f24 55%, #090712 100%);
       color: var(--text);
       display: grid;
       place-items: center;
-      overflow-x: hidden;
-      padding: 18px;
-      background: #12091c;
+      overflow: hidden;
+      position: relative;
+      padding: 20px;
     }
 
-    #skyCanvas {
+    canvas#sky {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -38,693 +39,512 @@
       pointer-events: none;
     }
 
-    .rain-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 5;
-    }
-
-    .rain-item {
-      position: absolute;
-      top: -40px;
-      animation: fall linear forwards;
-      opacity: 0.9;
-    }
-
-    @keyframes fall {
-      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
-      15% { opacity: 0.95; }
-      100% { transform: translateY(112vh) rotate(320deg); opacity: 0; }
-    }
-
-    .music-btn {
+    .audio-btn {
       position: fixed;
       top: 18px;
       left: 18px;
-      z-index: 1000;
-      width: 44px;
-      height: 44px;
+      z-index: 40;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(10px);
-      color: #fff;
-      font-size: 1.2rem;
+      border: 1px solid var(--border);
+      background: var(--glass);
+      color: var(--text);
+      font-size: 20px;
       cursor: pointer;
-      display: grid;
-      place-items: center;
+      backdrop-filter: blur(10px);
     }
 
-    #ytPlayerWrap {
+    .card {
+      position: relative;
+      z-index: 5;
+      width: min(460px, 100%);
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 32px 24px;
+      backdrop-filter: blur(14px);
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .emoji-hero {
+      font-size: 46px;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .sub {
+      color: #f3d7e3;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .pin-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      font-size: 18px;
+      text-align: center;
+      letter-spacing: 6px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 16px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--rose), #ff85a1);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(255, 92, 141, 0.35);
+      transition: transform 0.2s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .error {
+      color: #ff9ebb;
+      font-size: 13px;
+      min-height: 20px;
+      margin-top: 8px;
+    }
+
+    .hidden { display: none !important; }
+
+    .envelope-top {
+      width: 150px;
+      height: 82px;
+      margin: 0 auto 16px;
+      background: linear-gradient(180deg, #ff7aa2, #e54b7a);
+      clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+      border-radius: 12px 12px 0 0;
+    }
+
+    .letter-box {
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 24px;
+      padding: 26px 20px;
+      line-height: 2;
+      font-size: 17px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .letter-sign {
+      margin-top: 16px;
+      font-weight: 700;
+      color: #7c2d52;
+    }
+
+    .counter-box {
+      margin-top: 18px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px 12px;
+    }
+
+    .counter-title {
+      font-size: 14px;
+      color: #f6dbe6;
+      margin-bottom: 12px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .tile {
+      background: rgba(0, 0, 0, 0.28);
+      border-radius: 14px;
+      padding: 10px 4px;
+    }
+
+    .tile strong {
+      display: block;
+      font-size: 18px;
+      color: #fff;
+    }
+
+    .tile span {
+      font-size: 12px;
+      color: #e4bfd0;
+    }
+
+    .single-action {
+      margin-top: 18px;
+    }
+
+    /* دیمەنی گوڵە سریدییەکە (3D Flower Scene) */
+    #flowerScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #26102e 0%, #0d0614 70%, #050208 100%);
+      perspective: 1100px;
+      overflow: hidden;
+    }
+
+    .flower-stage {
+      width: 300px;
+      height: 300px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      animation: zoomFromFront 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes zoomFromFront {
+      0% {
+        transform: translateZ(750px) scale(2.8) rotateY(-45deg);
+        opacity: 0;
+      }
+      20% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateZ(0px) scale(1) rotateY(0deg);
+        opacity: 1;
+      }
+    }
+
+    .flower-3d {
+      width: 240px;
+      height: 240px;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: spinFlower 16s linear infinite;
+    }
+
+    @keyframes spinFlower {
+      0% { transform: rotateX(22deg) rotateY(0deg); }
+      100% { transform: rotateX(22deg) rotateY(360deg); }
+    }
+
+    .petal {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 118px;
+      height: 68px;
+      margin-left: -59px;
+      margin-top: -34px;
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      background: linear-gradient(135deg, rgba(255, 75, 130, 0.92), rgba(255, 165, 195, 0.85));
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 0 22px rgba(255, 92, 141, 0.55), inset 0 0 18px rgba(255, 255, 255, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4px;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+      backface-visibility: visible;
+    }
+
+    .flower-core {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 44px;
+      height: 44px;
+      margin-left: -22px;
+      margin-top: -22px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff7b2, #ffca3a 60%, #e07a5f);
+      box-shadow: 0 0 30px #ffd166, 0 0 60px rgba(255, 92, 141, 0.7);
+      transform: translateZ(18px);
+    }
+
+    .toren-wrapper {
+      margin-top: 26px;
+      text-align: center;
+      z-index: 35;
+      padding: 0 16px;
+      animation: fadeUpText 2.8s ease forwards;
+      opacity: 0;
+    }
+
+    @keyframes fadeUpText {
+      0%, 45% { opacity: 0; transform: translateY(24px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .toren-name {
+      font-size: 48px;
+      font-weight: 700;
+      letter-spacing: 5px;
+      color: #fff;
+      text-shadow:
+        0 0 12px rgba(255, 92, 141, 0.9),
+        0 0 28px rgba(255, 179, 198, 0.75);
+      direction: ltr;
+    }
+
+    .love-langs-ribbon {
+      margin-top: 10px;
+      max-width: 360px;
+      font-size: 13px;
+      line-height: 1.9;
+      color: #ffd6e4;
+      text-shadow: 0 0 8px rgba(255, 92, 141, 0.6);
+    }
+
+    #yt-player {
       position: fixed;
       width: 1px;
       height: 1px;
       opacity: 0;
       pointer-events: none;
-      bottom: 0;
-      right: 0;
-    }
-
-    .toast {
-      position: fixed;
-      top: -110px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: linear-gradient(135deg, #ff3e7f, #ff758f);
-      color: #fff;
-      padding: 14px 22px;
-      border-radius: 18px;
-      font-weight: 600;
-      font-size: 0.96rem;
-      box-shadow: 0 12px 35px rgba(255, 62, 127, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      z-index: 999;
-      transition: top 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-      text-align: center;
-      max-width: 92vw;
-    }
-
-    .toast.show { top: 24px; }
-
-    .card {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 450px;
-      background: var(--glass);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      border-radius: 26px;
-      padding: 28px 22px;
-      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.45);
-      text-align: center;
-    }
-
-    .shake { animation: shake 0.4s ease; }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-10px); }
-      40% { transform: translateX(10px); }
-      60% { transform: translateX(-6px); }
-      80% { transform: translateX(6px); }
-    }
-
-    .hidden { display: none !important; }
-
-    h1 { font-size: 1.45rem; font-weight: 800; margin-bottom: 8px; }
-    .subtitle { color: var(--rose-light); font-size: 0.94rem; margin-bottom: 20px; line-height: 1.7; }
-
-    .pin-row {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      direction: ltr;
-      margin-bottom: 18px;
-    }
-
-    .pin-row input {
-      width: 44px;
-      height: 52px;
-      border-radius: 14px;
-      border: 1.5px solid var(--border);
-      background: rgba(0, 0, 0, 0.35);
-      color: #fff;
-      font-size: 1.35rem;
-      font-weight: 700;
-      text-align: center;
-      outline: none;
-    }
-
-    .pin-row input:focus {
-      border-color: var(--rose);
-      box-shadow: 0 0 0 3px rgba(255, 92, 141, 0.28);
-    }
-
-    .btn {
-      width: 100%;
-      padding: 13px 18px;
-      border: none;
-      border-radius: 15px;
-      font-family: inherit;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      color: #fff;
-      background: linear-gradient(135deg, var(--rose), #ff85a1);
-    }
-
-    .btn-row { display: flex; gap: 12px; margin-top: 18px; }
-    .btn-no {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-    }
-
-    .error-msg {
-      color: #ff9ebb;
-      font-size: 0.9rem;
-      min-height: 24px;
-      margin-top: 12px;
-      font-weight: 600;
-    }
-
-    /* زەرفی نامە و مۆری دڵی سپی */
-    .envelope-wrap {
-      position: relative;
-      width: 220px;
-      height: 140px;
-      margin: 12px auto 18px;
-      perspective: 800px;
-      cursor: pointer;
-    }
-
-    .envelope-body {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(160deg, #ff7aa2, #e04875);
-      border-radius: 14px;
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
-      overflow: visible;
-    }
-
-    .envelope-flap {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 78px;
-      background: linear-gradient(180deg, #ff9ebb, #f25c8a);
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      transform-origin: top center;
-      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 3;
-    }
-
-    .envelope-wrap.open .envelope-flap {
-      transform: rotateX(175deg);
-      z-index: 0;
-    }
-
-    .heart-seal {
-      position: absolute;
-      top: 52px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: #fff;
-      color: #ff4d7d;
-      display: grid;
-      place-items: center;
-      font-size: 1.35rem;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
-      z-index: 4;
-      transition: opacity 0.35s ease, transform 0.35s ease;
-    }
-
-    .envelope-wrap.open .heart-seal {
-      opacity: 0;
-      transform: translateX(-50%) scale(0.5);
-    }
-
-    .letter-sheet {
-      position: relative;
-      background: var(--paper);
-      color: var(--ink);
-      border-radius: 20px;
-      padding: 24px 18px;
-      line-height: 2.05;
-      font-size: 1.02rem;
-      text-align: center;
-      white-space: pre-line;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
-      transform: translateY(26px) scale(0.96);
-      opacity: 0;
-      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
-      margin-top: 8px;
-    }
-
-    .letter-sheet.show {
-      transform: translateY(0) scale(1);
-      opacity: 1;
-    }
-
-    .counter-box {
-      margin-top: 16px;
-      background: rgba(0, 0, 0, 0.28);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 16px;
-      padding: 12px;
-    }
-
-    .counter-label {
-      font-size: 0.85rem;
-      color: var(--rose-light);
-      margin-bottom: 8px;
-    }
-
-    .counter-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      direction: ltr;
-    }
-
-    .counter-cell {
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 10px;
-      padding: 6px 4px;
-    }
-
-    .counter-num {
-      font-weight: 800;
-      font-size: 1.05rem;
-      color: #fff;
-    }
-
-    .counter-unit {
-      font-size: 0.7rem;
-      color: var(--rose-light);
-    }
-
-    .fade-in { animation: fadeIn 0.65s ease forwards; }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
     }
   </style>
 </head>
 <body>
-  <canvas id="skyCanvas"></canvas>
-  <div class="rain-layer" id="rainLayer"></div>
+  <canvas id="sky"></canvas>
+  <button class="audio-btn" id="audioBtn" title="دەنگ">🔇</button>
+  <div id="yt-player"></div>
 
-  <div id="ytPlayerWrap">
-    <div id="ytPlayer"></div>
-  </div>
-  <button class="music-btn" id="musicBtn" title="دەنگ">🔇</button>
+  <!-- ١. شاشەی قفڵ و کۆد -->
+  <section class="card" id="lockScreen">
+    <div class="emoji-hero">✨🌸🌙</div>
+    <p class="sub">کۆدی نهێنی بنووسە بۆ کردنەوەی نامەکە</p>
+    <input class="pin-input" id="pinInput" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" />
+    <button class="btn" id="unlockBtn">کردنەوەی نامە</button>
+    <div class="error" id="pinError"></div>
+  </section>
 
-  <div class="toast" id="noToast">
-    حەدت چییە ناتەوێ بیخوێنیتەوە 😏 بڕۆ بەڵێ بکە خێرا دەی
-  </div>
-
-  <div class="card" id="mainCard">
-    <div id="stepLock">
-      <div style="font-size: 2.6rem; margin-bottom: 10px;">🔐🌹</div>
-      <h1>تۆرینی دڵم 🥹🤍</h1>
-      <p class="subtitle">وشە نهێنییەکە بنووسە بۆ کردنەوەی ئەم نامەیە</p>
-
-      <div class="pin-row" id="pinInputs">
-        <input type="password" inputmode="numeric" maxlength="1" />
-        <input type="password" inputmode="numeric" maxlength="1" />
-        <input type="password" inputmode="numeric" maxlength="1" />
-        <input type="password" inputmode="numeric" maxlength="1" />
-        <input type="password" inputmode="numeric" maxlength="1" />
-        <input type="password" inputmode="numeric" maxlength="1" />
-      </div>
-
-      <button class="btn" id="unlockBtn">کردنەوە</button>
-      <div class="error-msg" id="errorMsg"></div>
+  <!-- ٢. شاشەی نامەکە (تەنها یەک دوگمەی دواتر) -->
+  <section class="card hidden" id="letterScreen">
+    <div class="envelope-top"></div>
+    <div class="letter-box">
+      <p>لەگەڵ هاتنی ساڵی نوێ</p>
+      <p>ئەوەی دڵخۆشم دەکات بوون و مانەوەی تۆیە</p>
+      <p>هیوادارم هەمیشە بەو شێوە جوان و بەهێز و ئازیزە بمێنیتەوە و بتبینم</p>
+      <div class="letter-sign">زۆر تایبەتیت تۆرینی دڵ و ڕۆح 🤍✨</div>
     </div>
 
-    <div id="stepGarden" class="hidden fade-in">
-      <div style="font-size: 3.4rem; margin-bottom: 10px;">🌙🌸✨</div>
-      <h1>شەو و باخچەی یادگارییەکان</h1>
-      <p class="subtitle">کۆدەکەت ڕاست بوو نامەکەت ئامادەیە</p>
-    </div>
-
-    <div id="stepAsk" class="hidden fade-in">
-      <div class="envelope-wrap" id="askEnvelope">
-        <div class="envelope-body">
-          <div class="envelope-flap"></div>
-          <div class="heart-seal">🤍</div>
-        </div>
-      </div>
-      <h1>ئەم نامەیە تایبەتە بە تۆ</h1>
-      <p class="subtitle">ئەتەوێت بزانی چی تێدا نووسراوە؟</p>
-
-      <div class="btn-row">
-        <button class="btn" id="yesBtn">بەڵێ</button>
-        <button class="btn btn-no" id="noBtn">نەخێر</button>
+    <div class="counter-box">
+      <div class="counter-title">لە ٢٨/٨/٢٠٢٣ـەوە تا ئێستا</div>
+      <div class="grid">
+        <div class="tile"><strong id="days">0</strong><span>ڕۆژ</span></div>
+        <div class="tile"><strong id="hours">0</strong><span>کاتژمێر</span></div>
+        <div class="tile"><strong id="minutes">0</strong><span>خولەک</span></div>
+        <div class="tile"><strong id="seconds">0</strong><span>چرکە</span></div>
       </div>
     </div>
 
-    <div id="stepLetter" class="hidden fade-in">
-      <div class="envelope-wrap open" id="openEnvelope" style="height: 76px; margin-bottom: 6px;">
-        <div class="envelope-body">
-          <div class="envelope-flap"></div>
-          <div class="heart-seal">🤍</div>
-        </div>
-      </div>
+    <div class="single-action">
+      <button class="btn" id="nextBtn">دواتر</button>
+    </div>
+  </section>
 
-      <div class="letter-sheet" id="letterSheet"></div>
-
-      <div class="counter-box">
-        <div class="counter-label">لە ٢٨/٨/٢٠٢٣ـەوە تا ئێستا</div>
-        <div class="counter-grid">
-          <div class="counter-cell">
-            <div class="counter-num" id="cDays">0</div>
-            <div class="counter-unit">ڕۆژ</div>
-          </div>
-          <div class="counter-cell">
-            <div class="counter-num" id="cHours">00</div>
-            <div class="counter-unit">کاتژمێر</div>
-          </div>
-          <div class="counter-cell">
-            <div class="counter-num" id="cMins">00</div>
-            <div class="counter-unit">خولەک</div>
-          </div>
-          <div class="counter-cell">
-            <div class="counter-num" id="cSecs">00</div>
-            <div class="counter-unit">چرکە</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="btn-row">
-        <button class="btn" id="replayBtn">دووبارە خوێندنەوە</button>
-        <button class="btn btn-no" id="closeBtn">داخستنەوەی زەرف</button>
+  <!-- ٣. شاشەی گوڵە 3Dـەکە و ناوی Toren -->
+  <section id="flowerScreen" class="hidden">
+    <div class="flower-stage">
+      <div class="flower-3d" id="flower3d">
+        <div class="flower-core"></div>
       </div>
     </div>
-  </div>
+    <div class="toren-wrapper">
+      <div class="toren-name">Toren</div>
+      <div class="love-langs-ribbon">
+        خۆشم دەوێی • I love you • Seni seviyorum • أحبك • Je t'aime • Te amo • Ti amo • Ich liebe dich • Eu te amo • 愛してる • 사랑해 • 我爱你 • Я тебя люблю • Σ'αγαπώ
+      </div>
+    </div>
+  </section>
 
   <script>
-    const SECRET_PIN = "280823";
-    const YT_VIDEO_ID = "SThaAgpHN4c";
-    const LETTER_TEXT = `لەگەڵ هاتنی ساڵی نوێ
-ئەوەی دڵخۆشم دەکات بوون و مانەوەی تۆیە هیوادارم هەمیشە بەو شێوە جوان و بەهێز و ئازیزە بمێنیتەوە و بتبینم 
+    const PIN = '280823';
+    const lockScreen = document.getElementById('lockScreen');
+    const letterScreen = document.getElementById('letterScreen');
+    const flowerScreen = document.getElementById('flowerScreen');
+    const pinInput = document.getElementById('pinInput');
+    const pinError = document.getElementById('pinError');
+    const audioBtn = document.getElementById('audioBtn');
 
-زۆر تایبەتیت تۆرینە شێتی دڵم 🤍🥹`;
-
-    // مۆسیقای یوتیوب (IFrame API)
-    const musicBtn = document.getElementById("musicBtn");
+    // دەنگی یوتیوب
     let ytPlayer = null;
-    let ytReady = false;
-    let isPlaying = false;
-    let wantsPlayOnReady = false;
-
-    const ytTag = document.createElement("script");
-    ytTag.src = "https://www.youtube.com/iframe_api";
-    document.head.appendChild(ytTag);
+    let isMuted = true;
+    const tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(tag);
 
     window.onYouTubeIframeAPIReady = function () {
-      ytPlayer = new YT.Player("ytPlayer", {
-        videoId: YT_VIDEO_ID,
-        playerVars: {
-          autoplay: 0,
-          loop: 1,
-          playlist: YT_VIDEO_ID,
-          controls: 0,
-          playsinline: 1,
-          rel: 0
-        },
-        events: {
-          onReady: () => {
-            ytReady = true;
-            if (wantsPlayOnReady) {
-              ytPlayer.unMute();
-              ytPlayer.setVolume(100);
-              ytPlayer.playVideo();
-              isPlaying = true;
-              musicBtn.textContent = "🔊";
-            }
-          },
-          onStateChange: (e) => {
-            if (e.data === YT.PlayerState.PLAYING) {
-              isPlaying = true;
-              musicBtn.textContent = "🔊";
-            } else if (e.data === YT.PlayerState.PAUSED) {
-              isPlaying = false;
-              musicBtn.textContent = "🔇";
-            }
-          }
-        }
+      ytPlayer = new YT.Player('yt-player', {
+        videoId: 'SThaAgpHN4c',
+        playerVars: { autoplay: 0, loop: 1, playlist: 'SThaAgpHN4c' }
       });
     };
 
-    function startMusic() {
-      wantsPlayOnReady = true;
-      if (!ytReady || !ytPlayer) return;
-      try {
+    function toggleAudio(forcePlay = false) {
+      if (!ytPlayer || typeof ytPlayer.unMute !== 'function') return;
+      if (forcePlay || isMuted) {
         ytPlayer.unMute();
-        ytPlayer.setVolume(100);
         ytPlayer.playVideo();
-        isPlaying = true;
-        musicBtn.textContent = "🔊";
-      } catch (_) {}
-    }
-
-    document.addEventListener("click", startMusic, { once: true });
-    document.addEventListener("touchstart", startMusic, { once: true });
-
-    musicBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      if (!ytReady || !ytPlayer) {
-        wantsPlayOnReady = !wantsPlayOnReady;
-        musicBtn.textContent = wantsPlayOnReady ? "🔊" : "🔇";
-        return;
-      }
-      if (!isPlaying) {
-        ytPlayer.unMute();
-        ytPlayer.setVolume(100);
-        ytPlayer.playVideo();
-        isPlaying = true;
-        musicBtn.textContent = "🔊";
+        isMuted = false;
+        audioBtn.textContent = '🔊';
       } else {
-        ytPlayer.pauseVideo();
-        isPlaying = false;
-        musicBtn.textContent = "🔇";
+        ytPlayer.mute();
+        isMuted = true;
+        audioBtn.textContent = '🔇';
       }
-    });
-
-    // قفڵی 6 ڕەقەمی
-    const inputs = [...document.querySelectorAll("#pinInputs input")];
-    const mainCard = document.getElementById("mainCard");
-    const errorMsg = document.getElementById("errorMsg");
-    const stepLock = document.getElementById("stepLock");
-    const stepGarden = document.getElementById("stepGarden");
-    const stepAsk = document.getElementById("stepAsk");
-    const stepLetter = document.getElementById("stepLetter");
-    const askEnvelope = document.getElementById("askEnvelope");
-    const letterSheet = document.getElementById("letterSheet");
-    const noToast = document.getElementById("noToast");
-
-    inputs.forEach((input, idx) => {
-      input.addEventListener("input", () => {
-        input.value = input.value.replace(/\D/g, "");
-        if (input.value && idx < inputs.length - 1) inputs[idx + 1].focus();
-        if (getPin().length === 6) checkPin();
-      });
-      input.addEventListener("keydown", (e) => {
-        if (e.key === "Backspace" && !input.value && idx > 0) inputs[idx - 1].focus();
-      });
-    });
-
-    function getPin() {
-      return inputs.map(i => i.value).join("");
     }
 
-    let nightProgress = 0;
-    let targetNight = 0;
+    audioBtn.addEventListener('click', () => toggleAudio(false));
 
-    function checkPin() {
-      startMusic();
-      if (getPin() === SECRET_PIN) {
-        errorMsg.textContent = "";
-        targetNight = 1;
-        stepLock.classList.add("hidden");
-        stepGarden.classList.remove("hidden");
-        setTimeout(() => {
-          stepGarden.classList.add("hidden");
-          stepAsk.classList.remove("hidden");
-        }, 2600);
+    // کردنەوەی کۆدەکە
+    function unlock() {
+      if (pinInput.value.trim() === PIN) {
+        pinError.textContent = '';
+        lockScreen.classList.add('hidden');
+        letterScreen.classList.remove('hidden');
+        toggleAudio(true);
       } else {
-        errorMsg.textContent = "وشە نهێنییەکەت هەڵە نووسیوە جوان بیر بکەرەوە 💔";
-        mainCard.classList.remove("shake");
-        void mainCard.offsetWidth;
-        mainCard.classList.add("shake");
+        pinError.textContent = 'کۆدەکە هەڵەیە، دووبارە هەوڵ بدە.';
       }
     }
 
-    document.getElementById("unlockBtn").addEventListener("click", checkPin);
+    document.getElementById('unlockBtn').addEventListener('click', unlock);
+    pinInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') unlock(); });
 
-    let toastTimer;
-    document.getElementById("noBtn").addEventListener("click", () => {
-      noToast.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => noToast.classList.remove("show"), 3200);
+    // دروستکردنی پەڕەکانی گوڵە سریدییەکە بە زمانە جیاوازەکان
+    const lovePhrases = [
+      'خۆشم دەوێی',
+      'I love you',
+      'Seni seviyorum',
+      'أحبك',
+      "Je t'aime",
+      'Te amo',
+      'Ti amo',
+      'Ich liebe dich',
+      'Eu te amo',
+      '愛してる',
+      '사랑해',
+      '我爱你'
+    ];
+
+    const flower3d = document.getElementById('flower3d');
+    lovePhrases.forEach((phrase, i) => {
+      const petal = document.createElement('div');
+      petal.className = 'petal';
+      const angle = (360 / lovePhrases.length) * i;
+      const tilt = i % 2 === 0 ? 28 : 48;
+      petal.style.transform = `rotateZ(${angle}deg) translateX(68px) rotateY(${tilt}deg)`;
+      petal.textContent = phrase;
+      flower3d.appendChild(petal);
     });
 
-    function openLetterFlow() {
-      startMusic();
-      noToast.classList.remove("show");
-      askEnvelope.classList.add("open");
-      startRain(36);
-      setTimeout(() => {
-        stepAsk.classList.add("hidden");
-        stepLetter.classList.remove("hidden");
-        letterSheet.classList.remove("show");
-        void letterSheet.offsetWidth;
-        letterSheet.classList.add("show");
-        typeWriter(LETTER_TEXT);
-      }, 650);
-    }
-
-    document.getElementById("yesBtn").addEventListener("click", openLetterFlow);
-    askEnvelope.addEventListener("click", openLetterFlow);
-
-    let typingInterval;
-    function typeWriter(text) {
-      clearInterval(typingInterval);
-      letterSheet.textContent = "";
-      let i = 0;
-      typingInterval = setInterval(() => {
-        letterSheet.textContent += text.charAt(i);
-        i++;
-        if (i >= text.length) clearInterval(typingInterval);
-      }, 36);
-    }
-
-    document.getElementById("replayBtn").addEventListener("click", () => {
-      startRain(24);
-      typeWriter(LETTER_TEXT);
+    // دوگمەی دواتر -> پیشاندانی گوڵە سریدییەکە
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      letterScreen.classList.add('hidden');
+      flowerScreen.classList.remove('hidden');
     });
 
-    document.getElementById("closeBtn").addEventListener("click", () => {
-      clearInterval(typingInterval);
-      letterSheet.classList.remove("show");
-      askEnvelope.classList.remove("open");
-      stepLetter.classList.add("hidden");
-      stepAsk.classList.remove("hidden");
-    });
-
-    // بارینی دڵ و گوڵ
-    const rainLayer = document.getElementById("rainLayer");
-    const rainIcons = ["🤍", "🌸", "🌷", "✨", "🌹"];
-
-    function startRain(count) {
-      for (let i = 0; i < count; i++) {
-        setTimeout(() => {
-          const el = document.createElement("div");
-          el.className = "rain-item";
-          el.textContent = rainIcons[Math.floor(Math.random() * rainIcons.length)];
-          el.style.left = Math.random() * 100 + "vw";
-          el.style.fontSize = (18 + Math.random() * 16) + "px";
-          const dur = 3.2 + Math.random() * 2.4;
-          el.style.animationDuration = dur + "s";
-          rainLayer.appendChild(el);
-          setTimeout(() => el.remove(), dur * 1000);
-        }, i * 80);
-      }
-    }
-
-    // ژمێرەری جوڵاو لە 28/8/2023
-    const startDate = new Date(2023, 7, 28, 0, 0, 0).getTime();
+    // ژمێرەری کات
+    const startDate = new Date(2023, 7, 28, 0, 0, 0);
     function updateCounter() {
-      const diff = Math.max(0, Date.now() - startDate);
-      const days = Math.floor(diff / 86400000);
-      const hours = Math.floor((diff % 86400000) / 3600000);
-      const mins = Math.floor((diff % 3600000) / 60000);
-      const secs = Math.floor((diff % 60000) / 1000);
-
-      document.getElementById("cDays").textContent = days;
-      document.getElementById("cHours").textContent = String(hours).padStart(2, "0");
-      document.getElementById("cMins").textContent = String(mins).padStart(2, "0");
-      document.getElementById("cSecs").textContent = String(secs).padStart(2, "0");
+      const diff = Math.max(0, Date.now() - startDate.getTime());
+      const totalSec = Math.floor(diff / 1000);
+      document.getElementById('days').textContent = Math.floor(totalSec / 86400);
+      document.getElementById('hours').textContent = Math.floor((totalSec % 86400) / 3600);
+      document.getElementById('minutes').textContent = Math.floor((totalSec % 3600) / 60);
+      document.getElementById('seconds').textContent = totalSec % 60;
     }
     updateCounter();
     setInterval(updateCounter, 1000);
 
-    // دیمەنی خۆرئاوا -> شەو + ئەستێرە + گوڵ
-    const canvas = document.getElementById("skyCanvas");
-    const ctx = canvas.getContext("2d");
-    let w, h;
-    const stars = [];
-    const flowers = [];
+    // باکگراوندی شەو و گوڵ
+    const canvas = document.getElementById('sky');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+    let flowers = [];
 
     function resize() {
-      w = canvas.width = window.innerWidth;
-      h = canvas.height = window.innerHeight;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      stars = Array.from({ length: 70 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height * 0.78,
+        r: Math.random() * 1.8 + 0.5,
+        a: Math.random()
+      }));
+      flowers = Array.from({ length: Math.max(16, Math.floor(canvas.width / 36)) }, (_, i) => ({
+        x: (i + 0.5) * (canvas.width / Math.max(16, Math.floor(canvas.width / 36))),
+        stemH: 60 + Math.random() * 55,
+        sway: Math.random() * Math.PI * 2,
+        color: Math.random() > 0.35 ? '#ff9ebb' : '#fff0f5'
+      }));
     }
-    window.addEventListener("resize", resize);
     resize();
-
-    for (let i = 0; i < 90; i++) {
-      stars.push({
-        x: Math.random() * w,
-        y: Math.random() * h * 0.72,
-        r: 0.7 + Math.random() * 1.8,
-        phase: Math.random() * Math.PI * 2
-      });
-    }
-
-    for (let i = 0; i < 28; i++) {
-      flowers.push({
-        x: (i / 27) * w + (Math.random() - 0.5) * 24,
-        stemH: 55 + Math.random() * 95,
-        swayPhase: Math.random() * Math.PI * 2,
-        hue: Math.random() > 0.5 ? "#ff7597" : "#ffd6e0"
-      });
-    }
+    window.addEventListener('resize', resize);
 
     function draw(t) {
-      nightProgress += (targetNight - nightProgress) * 0.025;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      const grad = ctx.createLinearGradient(0, 0, 0, h);
-      if (nightProgress < 0.5) {
-        grad.addColorStop(0, "#3b1d5e");
-        grad.addColorStop(0.55, "#c95b7d");
-        grad.addColorStop(1, "#f7b267");
-      } else {
-        grad.addColorStop(0, "#070919");
-        grad.addColorStop(0.6, "#171436");
-        grad.addColorStop(1, "#2a1638");
-      }
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, w, h);
-
-      const starAlpha = Math.max(0, (nightProgress - 0.25) / 0.75);
-      if (starAlpha > 0.01) {
-        stars.forEach(s => {
-          const tw = 0.4 + 0.6 * Math.sin(t * 0.003 + s.phase);
-          ctx.fillStyle = `rgba(255,255,255,${starAlpha * tw})`;
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fill();
-        });
-
-        ctx.save();
-        ctx.globalAlpha = starAlpha;
-        ctx.fillStyle = "#fff3c4";
-        ctx.shadowColor = "#fff3c4";
-        ctx.shadowBlur = 24;
+      stars.forEach((s) => {
+        const alpha = 0.35 + 0.65 * Math.abs(Math.sin(t * 0.0015 + s.a * 6));
+        ctx.fillStyle = `rgba(255,255,255,${alpha})`;
         ctx.beginPath();
-        ctx.arc(w * 0.82, h * 0.18, 28, 0, Math.PI * 2);
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
         ctx.fill();
-        ctx.restore();
-      }
+      });
 
-      flowers.forEach(f => {
-        const sway = Math.sin(t * 0.0018 + f.swayPhase) * 10;
-        const baseY = h;
+      const moonX = canvas.width * 0.82;
+      const moonY = canvas.height * 0.2;
+      ctx.fillStyle = 'rgba(255, 244, 194, 0.16)';
+      ctx.beginPath();
+      ctx.arc(moonX, moonY, 56, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#fff3c4';
+      ctx.beginPath();
+      ctx.arc(moonX, moonY, 34, 0, Math.PI * 2);
+      ctx.fill();
+
+      flowers.forEach((f) => {
+        const sway = Math.sin(t * 0.0018 + f.sway) * 8;
+        const baseY = canvas.height;
         const tipX = f.x + sway;
-        const tipY = h - f.stemH;
+        const tipY = baseY - f.stemH;
 
-        ctx.strokeStyle = "#3c7a57";
-        ctx.lineWidth = 2.2;
+        ctx.strokeStyle = '#5c8d6b';
+        ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.moveTo(f.x, baseY);
         ctx.quadraticCurveTo(f.x, baseY - f.stemH * 0.5, tipX, tipY);
         ctx.stroke();
 
-        ctx.fillStyle = f.hue;
+        for (let p = 0; p < 5; p++) {
+          const ang = (p * Math.PI * 2) / 5;
+          ctx.fillStyle = f.color;
+          ctx.beginPath();
+          ctx.arc(tipX + Math.cos(ang) * 6, tipY + Math.sin(ang) * 6, 5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.fillStyle = '#ffd166';
         ctx.beginPath();
-        ctx.arc(tipX, tipY, 7, 0, Math.PI * 2);
+        ctx.arc(tipX, tipY, 3.5, 0, Math.PI * 2);
         ctx.fill();
       });
 
