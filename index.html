@@ -2,637 +2,643 @@
 <html lang="ckb" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>تۆرینی دڵ و ڕۆح 🤍✨</title>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --rose: #e14b7a;
-      --rose-deep: #6d1839;
-      --glass: rgba(16, 13, 27, 0.68);
-      --border: rgba(255, 255, 255, 0.2);
-      --text: #fff7fa;
-      --paper: #fff9fb;
-      --ink: #291426;
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --gold-dark: #997a15;
+      --bg-dark: #070913;
+      --bg-navy: #0e1428;
+      --wax-red: #8b001a;
+      --wax-light: #b8142f;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
       min-height: 100vh;
       font-family: 'Vazirmatn', system-ui, sans-serif;
-      background: radial-gradient(circle at 75% 18%, #251f42 0%, #110d22 58%, #07050f 100%);
-      color: var(--text);
-      display: grid;
-      place-items: center;
-      overflow-x: hidden;
-      overflow-y: auto;
+      background: radial-gradient(circle at 50% 25%, #161d36 0%, #090c18 65%, #04050a 100%);
+      color: #fff;
+      overflow: hidden;
       position: relative;
-      padding: 24px 16px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    canvas#sky {
+    canvas#fx {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 0;
+      z-index: 1;
       pointer-events: none;
     }
 
-    .audio-btn {
+    .hidden { display: none !important; }
+
+    /* نۆتیفیکەیشنی هەڵە */
+    .toast {
       position: fixed;
-      top: 16px;
-      left: 16px;
-      z-index: 50;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--glass);
-      color: var(--text);
-      font-size: 19px;
-      cursor: pointer;
-      backdrop-filter: blur(10px);
+      top: -100px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      background: rgba(20, 12, 20, 0.92);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 14px 24px;
+      border-radius: 50px;
+      font-size: 15px;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6), 0 0 18px rgba(212, 175, 55, 0.25);
+      backdrop-filter: blur(12px);
+      transition: top 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
+    .toast.show { top: 28px; }
 
-    .card {
+    /* شاشەی ١: داواکردنی بەروار */
+    #pinScreen {
       position: relative;
-      z-index: 5;
-      width: min(440px, 100%);
-      background: var(--glass);
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 32px 24px;
-      backdrop-filter: blur(14px);
+      z-index: 20;
+      width: min(380px, 90vw);
+      background: rgba(12, 15, 28, 0.72);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 26px;
+      padding: 36px 26px;
       text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
     }
 
-    .emoji-hero { font-size: 46px; line-height: 1.2; margin-bottom: 14px; }
-    .sub { color: #f3d7e3; font-size: 14px; margin-bottom: 18px; }
+    .pin-icon {
+      font-size: 38px;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.5));
+    }
+
+    .pin-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 22px;
+      letter-spacing: 0.3px;
+    }
 
     .pin-input {
       width: 100%;
-      padding: 13px 16px;
+      padding: 14px 18px;
       border-radius: 14px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
-      font-size: 18px;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-family: inherit;
+      font-size: 20px;
       text-align: center;
       letter-spacing: 6px;
-      margin-bottom: 12px;
       outline: none;
+      margin-bottom: 16px;
+      transition: border-color 0.3s ease;
     }
+    .pin-input:focus { border-color: var(--gold); }
 
-    .btn {
+    .gold-btn {
       width: 100%;
-      padding: 14px 18px;
+      padding: 14px 20px;
       border: none;
-      border-radius: 16px;
+      border-radius: 14px;
       font-family: inherit;
       font-size: 16px;
       font-weight: 700;
       cursor: pointer;
-      background: linear-gradient(135deg, var(--rose), #f28aa9);
-      color: #fff;
-      box-shadow: 0 10px 26px rgba(225, 75, 122, 0.35);
-      transition: transform 0.2s ease, opacity 0.3s ease;
+      color: #140f05;
+      background: linear-gradient(135deg, #f5e6b3 0%, #d4af37 55%, #aa851a 100%);
+      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.3);
+      transition: transform 0.2s ease;
     }
+    .gold-btn:active { transform: scale(0.97); }
 
-    .btn:active { transform: scale(0.97); }
-    .error { color: #ff9ebb; font-size: 13px; min-height: 20px; margin-top: 8px; }
-    .hidden { display: none !important; }
-
-    /* قۆناغی نامە و زەرف */
-    .letter-stage {
-      position: relative;
-      z-index: 10;
-      width: min(430px, 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 20px;
-      margin-top: 16px;
-    }
-
-    .envelope-wrap {
-      position: relative;
-      width: min(350px, 92vw);
-      height: 215px;
-      perspective: 1100px;
-      cursor: pointer;
-      margin-top: 12px;
-    }
-
-    .envelope-back {
-      position: absolute;
-      inset: 0;
-      border-radius: 22px;
-      background: linear-gradient(160deg, #5d1b36, #2d0b1a);
-      border: 1px solid rgba(255, 214, 228, 0.25);
-      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.52);
-    }
-
-    .envelope-pocket {
-      position: absolute;
-      inset: 0;
-      border-radius: 22px;
-      background: linear-gradient(180deg, #9d2b57, var(--rose-deep));
-      clip-path: polygon(0 38%, 50% 70%, 100% 38%, 100% 100%, 0 100%);
-      z-index: 4;
-      pointer-events: none;
-    }
-
-    .envelope-flap {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 124px;
-      background: linear-gradient(180deg, #c64576, #872047);
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      transform-origin: top center;
-      transform: rotateX(0deg);
-      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 5;
-      pointer-events: none;
-    }
-
-    .envelope-heart {
-      position: absolute;
-      left: 50%;
-      top: 56%;
-      transform: translate(-50%, -50%);
-      z-index: 6;
-      font-size: 28px;
-      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
-      transition: opacity 0.35s ease, transform 0.4s ease;
-      pointer-events: none;
-    }
-
-    .envelope-wrap.open .envelope-flap {
-      transform: rotateX(175deg);
-      z-index: 1;
-    }
-
-    .envelope-wrap.open .envelope-heart {
-      opacity: 0;
-      transform: translate(-50%, -80%) scale(0.6);
-    }
-
-    .envelope-hint {
-      font-size: 14px;
-      color: #f6dbe6;
-      letter-spacing: 0.3px;
-      transition: opacity 0.35s ease;
-    }
-
-    /* وەرەقەی نامە کە بە نەرمی لە دەرەوەی زەرف دەردەکەوێت */
-    .letter-paper {
-      width: 100%;
-      background: var(--paper);
-      color: var(--ink);
-      border-radius: 24px;
-      padding: 26px 22px;
-      text-align: center;
-      line-height: 2;
-      font-size: 16.5px;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
-      opacity: 0;
-      max-height: 0;
-      overflow: hidden;
-      transform: translateY(28px);
-      transition:
-        opacity 0.75s ease 0.35s,
-        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s,
-        max-height 0.9s ease 0.35s,
-        padding 0.6s ease 0.35s;
-      padding-top: 0;
-      padding-bottom: 0;
-    }
-
-    .letter-stage.opened .letter-paper {
-      opacity: 1;
-      max-height: 520px;
-      padding: 26px 22px;
-      transform: translateY(0);
-    }
-
-    .letter-sign {
-      margin-top: 14px;
-      font-weight: 700;
-      color: #7c2d52;
-    }
-
-    /* بەشی بەروار: تەنها ڕۆژ لە ناوەڕاستدا */
-    .days-box {
-      width: 100%;
-      background: var(--glass);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 18px 16px;
-      text-align: center;
-      backdrop-filter: blur(12px);
-      opacity: 0;
-      transform: translateY(16px);
-      pointer-events: none;
-      transition: opacity 0.65s ease 0.75s, transform 0.65s ease 0.75s;
-    }
-
-    .letter-stage.opened .days-box {
-      opacity: 1;
-      transform: translateY(0);
-      pointer-events: auto;
-    }
-
-    .days-date {
-      font-size: 14px;
-      color: #f6dbe6;
-      margin-bottom: 8px;
-    }
-
-    .days-value {
-      font-size: 30px;
-      font-weight: 700;
-      color: #fff;
-      line-height: 1.2;
-    }
-
-    .days-label {
-      font-size: 13px;
-      color: #e4bfd0;
-      margin-top: 2px;
-    }
-
-    .next-wrap {
-      width: 100%;
-      opacity: 0;
-      transform: translateY(14px);
-      pointer-events: none;
-      transition: opacity 0.65s ease 0.95s, transform 0.65s ease 0.95s;
-    }
-
-    .letter-stage.opened .next-wrap {
-      opacity: 1;
-      transform: translateY(0);
-      pointer-events: auto;
-    }
-
-    /* سڵایدی گوڵە 3Dـی ڕێک و گەورە + ١٤٠ زمان */
-    #flowerScreen {
+    /* شاشەی ٢: زەرفە ڕەش و ئاڵتوونییەکە بە مۆری مۆمی سوور (وەک ڤیدیۆکە) */
+    #envelopeScreen {
       position: fixed;
       inset: 0;
       z-index: 30;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: radial-gradient(circle at center, #261028 0%, #100716 65%, #060209 100%);
-      overflow: hidden;
+      background: radial-gradient(circle at center, #1b1518 0%, #090708 80%);
+      transition: opacity 0.9s ease, transform 0.9s ease;
     }
 
-    .lang-orbit {
-      position: absolute;
-      width: min(94vw, 660px);
-      height: min(94vw, 660px);
-      border-radius: 50%;
-      animation: orbitSpin 65s linear infinite;
+    #envelopeScreen.fade-out {
+      opacity: 0;
+      transform: scale(1.18);
       pointer-events: none;
     }
 
-    @keyframes orbitSpin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
+    .lux-envelope {
+      position: relative;
+      width: min(350px, 90vw);
+      height: 240px;
+      background: #141214;
+      border-radius: 10px;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85), inset 0 0 40px rgba(212, 175, 55, 0.06);
+      perspective: 1200px;
+      cursor: pointer;
     }
 
-    .lang-word {
+    .env-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, rgba(255, 224, 150, 0.95) 0%, rgba(212, 175, 55, 0.4) 40%, transparent 75%);
+      opacity: 0;
+      z-index: 2;
+      border-radius: 10px;
+      transition: opacity 0.8s ease;
+      pointer-events: none;
+    }
+
+    .lux-envelope.open .env-glow { opacity: 1; }
+
+    .env-flap-bottom {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #1b181a, #100e10);
+      clip-path: polygon(0 100%, 50% 46%, 100% 100%);
+      border-radius: 0 0 10px 10px;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .env-flap-left {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, #181517, #121012);
+      clip-path: polygon(0 0, 50% 50%, 0 100%);
+      border-radius: 10px 0 0 10px;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .env-flap-right {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(270deg, #181517, #121012);
+      clip-path: polygon(100% 0, 50% 50%, 100% 100%);
+      border-radius: 0 10px 10px 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .env-flap-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 145px;
+      background: linear-gradient(180deg, #241f22 0%, #151214 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 5;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.6));
+      pointer-events: none;
+    }
+
+    .env-flap-top::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 85%, rgba(212, 175, 55, 0.55) 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+
+    .lux-envelope.open .env-flap-top {
+      transform: rotateX(178deg);
+      z-index: 1;
+    }
+
+    /* مۆری مۆمی سوور */
+    .wax-seal {
       position: absolute;
       left: 50%;
-      top: 50%;
-      font-size: 11px;
-      color: rgba(255, 224, 236, 0.72);
-      white-space: nowrap;
-      text-shadow: 0 0 8px rgba(242, 112, 156, 0.4);
-    }
-
-    .rose-flower {
-      position: relative;
-      z-index: 35;
-      width: min(74vw, 340px);
-      height: min(74vw, 340px);
+      top: 56%;
+      transform: translate(-50%, -50%);
+      width: 68px;
+      height: 68px;
       border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #d42042 0%, #990620 55%, #5c0011 100%);
+      box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.7),
+        inset 0 2px 6px rgba(255, 160, 175, 0.45),
+        inset 0 -4px 10px rgba(40, 0, 8, 0.7);
+      border: 2px solid #750216;
+      z-index: 6;
       display: flex;
       align-items: center;
       justify-content: center;
-      animation: flowerBreath 6s ease-in-out infinite;
-      filter: drop-shadow(0 18px 40px rgba(225, 75, 122, 0.45));
+      color: #ffccd4;
+      font-size: 26px;
+      transition: transform 0.5s ease, opacity 0.45s ease;
     }
 
-    @keyframes flowerBreath {
-      0%, 100% { transform: scale(1) rotate(0deg); }
-      50% { transform: scale(1.05) rotate(8deg); }
-    }
-
-    .petal-ring {
+    .wax-seal::before {
+      content: "";
       position: absolute;
-      inset: 0;
+      inset: 5px;
       border-radius: 50%;
+      border: 1px dashed rgba(255, 200, 210, 0.35);
     }
 
-    .petal-leaf {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform-origin: 50% 100%;
-      border-radius: 75% 75% 38% 38% / 88% 88% 22% 22%;
-      box-shadow:
-        inset 0 -10px 18px rgba(68, 8, 30, 0.55),
-        inset 0 8px 14px rgba(255, 220, 232, 0.35);
-    }
-
-    .rose-center {
-      position: relative;
-      z-index: 10;
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #ff9ebb, #b91d4f 72%, #680c2b);
-      box-shadow: 0 0 24px rgba(255, 120, 165, 0.65);
-    }
-
-    #yt-player {
-      position: fixed;
-      width: 1px;
-      height: 1px;
+    .lux-envelope.open .wax-seal {
+      transform: translate(-50%, -140%) scale(0.7);
       opacity: 0;
+    }
+
+    .env-hint {
+      margin-top: 26px;
+      font-size: 14px;
+      color: var(--gold-light);
+      letter-spacing: 0.5px;
+      opacity: 0.85;
+      animation: pulseText 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseText {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+
+    /* شاشەی ٣: یارییە ئاگرییەکان + نامەکە */
+    #mainStage {
+      position: fixed;
+      inset: 0;
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 40px 20px 20px;
+      overflow-y: auto;
+    }
+
+    .letter-container {
+      width: min(440px, 100%);
+      text-align: center;
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 1.1s ease, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: none;
+      margin-top: 12px;
+      z-index: 20;
+    }
+
+    .letter-container.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .letter-year {
+      font-size: 13px;
+      letter-spacing: 3px;
+      color: var(--gold);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .letter-card {
+      background: rgba(12, 16, 30, 0.72);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 24px;
+      padding: 28px 22px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.55);
+      line-height: 2.15;
+      font-size: 16.5px;
+      color: #f8f3e6;
+    }
+
+    .letter-sign {
+      margin-top: 18px;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--gold-light);
+    }
+
+    .days-badge {
+      margin-top: 18px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      background: rgba(12, 16, 30, 0.65);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 18px;
+      padding: 12px 32px;
+      backdrop-filter: blur(10px);
+    }
+
+    .days-badge .date { font-size: 13px; color: var(--gold); margin-bottom: 4px; }
+    .days-badge .num { font-size: 28px; font-weight: 700; color: #fff; line-height: 1.1; }
+    .days-badge .lbl { font-size: 12px; color: #d8d0bc; margin-top: 2px; }
+
+    /* سندوقی یارییە ئاگرییەکان لە خوارەوەی شاشە (وەک ڤیدیۆکە) */
+    .fireworks-dock {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .rockets-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: -6px;
+      padding: 0 12px;
+    }
+
+    .rocket {
+      width: 14px;
+      height: 52px;
+      background: linear-gradient(90deg, #b88a28, #f7e7b4, #9c7118);
+      border-radius: 2px;
+      position: relative;
+      transition: transform 0.9s cubic-bezier(0.3, 0, 0.2, 1), opacity 0.25s ease;
+    }
+
+    .rocket::before {
+      content: "";
+      position: absolute;
+      top: -16px;
+      left: -3px;
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-bottom: 18px solid #d4af37;
+    }
+
+    .rocket.launched {
+      transform: translateY(-92vh);
+      opacity: 0;
+    }
+
+    .crate-box {
+      width: 180px;
+      height: 68px;
+      background: linear-gradient(180deg, #1b2238 0%, #0d111f 100%);
+      border: 2px solid var(--gold);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7), 0 0 18px rgba(212, 175, 55, 0.2);
+      color: var(--gold-light);
+      font-size: 18px;
+      letter-spacing: 6px;
+    }
+
+    .dock-hint {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--gold-light);
+      background: rgba(10, 12, 22, 0.75);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      padding: 6px 16px;
+      border-radius: 30px;
+      white-space: nowrap;
+      transition: opacity 0.4s ease;
     }
   </style>
 </head>
 <body>
-  <canvas id="sky"></canvas>
-  <button class="audio-btn" id="audioBtn" title="دەنگ">🔇</button>
-  <div id="yt-player"></div>
+  <canvas id="fx"></canvas>
 
-  <!-- ١. شاشەی کۆد -->
-  <section class="card" id="lockScreen">
-    <div class="emoji-hero">✨🌸🌙</div>
-    <p class="sub">کۆدی نهێنی بنووسە بۆ کردنەوەی نامەکە</p>
+  <!-- نۆتیفیکەیشنی هەڵە -->
+  <div class="toast" id="toast">هەڵەیە کچم جوان بیربکەرەوە 😏</div>
+
+  <!-- ١. شاشەی بەروار -->
+  <section id="pinScreen">
+    <div class="pin-icon">✨</div>
+    <h1 class="pin-title">بەروار بنووسە</h1>
     <input class="pin-input" id="pinInput" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" />
-    <button class="btn" id="unlockBtn">کردنەوەی نامە</button>
-    <div class="error" id="pinError"></div>
+    <button class="gold-btn" id="pinBtn">کردنەوە</button>
   </section>
 
-  <!-- ٢. زەرفی داخراو و نامە و بەرواری تەنها ڕۆژ -->
-  <section class="letter-stage hidden" id="letterStage">
-    <div class="envelope-wrap" id="envelopeWrap" title="دەست لە نامەکە بدە">
-      <div class="envelope-back"></div>
-      <div class="envelope-pocket"></div>
-      <div class="envelope-flap"></div>
-      <div class="envelope-heart">🤍</div>
+  <!-- ٢. شاشەی زەرف بە مۆری مۆمی سوور -->
+  <section id="envelopeScreen" class="hidden">
+    <div class="lux-envelope" id="luxEnvelope">
+      <div class="env-glow"></div>
+      <div class="env-flap-left"></div>
+      <div class="env-flap-right"></div>
+      <div class="env-flap-bottom"></div>
+      <div class="env-flap-top"></div>
+      <div class="wax-seal">🤍</div>
     </div>
-
-    <div class="envelope-hint" id="envelopeHint">دەست بنێ بە نامەکەدا</div>
-
-    <div class="letter-paper">
-      <p>لەگەڵ هاتنی ساڵی نوێ</p>
-      <p>ئەوەی دڵخۆشم دەکات بوون و مانەوەی تۆیە</p>
-      <p>هیوادارم هەمیشە بەو شێوە جوان و بەهێز و ئازیزە بمێنیتەوە و بتبینم</p>
-      <div class="letter-sign">زۆر تایبەتیت تۆرینی دڵ و ڕۆح 🤍✨</div>
-    </div>
-
-    <div class="days-box">
-      <div class="days-date">٢٨/٨/٢٠٢٣</div>
-      <div class="days-value" id="daysCount">0</div>
-      <div class="days-label">ڕۆژ</div>
-    </div>
-
-    <div class="next-wrap">
-      <button class="btn" id="nextBtn">دواتر</button>
-    </div>
+    <div class="env-hint">دەست بنێ بە مۆرەکەدا</div>
   </section>
 
-  <!-- ٣. گوڵە 3Dـی ڕێک و گەورە + ١٤٠ زمان (بێ هیچ نووسین و شتێکی ژێرەوە) -->
-  <section id="flowerScreen" class="hidden">
-    <div class="lang-orbit" id="langOrbit"></div>
-    <div class="rose-flower" id="roseFlower">
-      <div class="rose-center"></div>
+  <!-- ٣. شاشەی یارییە ئاگرییەکان و نامەکە -->
+  <section id="mainStage" class="hidden">
+    <div class="letter-container" id="letterContainer">
+      <div class="letter-year">2026 • 2027</div>
+      <div class="letter-card">
+        <p>لەگەڵ هاتنی ساڵی نوێ،</p>
+        <p>جوانترین شتی ناو ئەم هەموو ڕۆژە تێپەڕیوانە،</p>
+        <p>بوونی تۆ و ئارامی مانەوەی تۆ بووە لە ژیانمدا.</p>
+        <p>هیوادارم هەموو ساڵێکت پڕ بێت لە ئاسوودەیی و پێکەنین،</p>
+        <p>و هەمیشە بەو شێوە جوان و ئازیزە بمێنیتەوە.</p>
+        <div class="letter-sign">تۆرینی دڵ و ڕۆح 🤍✨</div>
+      </div>
+
+      <div class="days-badge">
+        <div class="date">٢٨/٨/٢٠٢٣</div>
+        <div class="num" id="daysCount">0</div>
+        <div class="lbl">ڕۆژ</div>
+      </div>
+    </div>
+
+    <div class="fireworks-dock" id="fireworksDock">
+      <div class="rockets-row" id="rocketsRow">
+        <div class="rocket"></div>
+        <div class="rocket"></div>
+        <div class="rocket"></div>
+        <div class="rocket"></div>
+        <div class="rocket"></div>
+      </div>
+      <div class="crate-box">✦ ☽ ✦</div>
+      <div class="dock-hint" id="dockHint">دەست لێبدە بۆ داگیرساندن</div>
     </div>
   </section>
 
   <script>
-    const PIN = '280823';
-    const lockScreen = document.getElementById('lockScreen');
-    const letterStage = document.getElementById('letterStage');
-    const envelopeWrap = document.getElementById('envelopeWrap');
-    const envelopeHint = document.getElementById('envelopeHint');
-    const flowerScreen = document.getElementById('flowerScreen');
+    const CORRECT_PIN = '280823';
+    const pinScreen = document.getElementById('pinScreen');
     const pinInput = document.getElementById('pinInput');
-    const pinError = document.getElementById('pinError');
-    const audioBtn = document.getElementById('audioBtn');
+    const pinBtn = document.getElementById('pinBtn');
+    const toast = document.getElementById('toast');
+    const envelopeScreen = document.getElementById('envelopeScreen');
+    const luxEnvelope = document.getElementById('luxEnvelope');
+    const mainStage = document.getElementById('mainStage');
+    const fireworksDock = document.getElementById('fireworksDock');
+    const dockHint = document.getElementById('dockHint');
+    const letterContainer = document.getElementById('letterContainer');
 
-    // دەنگی یوتیوب
-    let ytPlayer = null;
-    let isMuted = true;
-    const tag = document.createElement('script');
-    tag.src = 'https://www.youtube.com/iframe_api';
-    document.head.appendChild(tag);
+    let toastTimer = null;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+    }
 
-    window.onYouTubeIframeAPIReady = function () {
-      ytPlayer = new YT.Player('yt-player', {
-        videoId: 'SThaAgpHN4c',
-        playerVars: { autoplay: 0, loop: 1, playlist: 'SThaAgpHN4c' }
-      });
-    };
-
-    function toggleAudio(forcePlay = false) {
-      if (!ytPlayer || typeof ytPlayer.unMute !== 'function') return;
-      if (forcePlay || isMuted) {
-        ytPlayer.unMute();
-        ytPlayer.playVideo();
-        isMuted = false;
-        audioBtn.textContent = '🔊';
+    // پشکنینی بەروار
+    function checkPin() {
+      const val = pinInput.value.trim();
+      if (val === CORRECT_PIN) {
+        pinScreen.classList.add('hidden');
+        envelopeScreen.classList.remove('hidden');
       } else {
-        ytPlayer.mute();
-        isMuted = true;
-        audioBtn.textContent = '🔇';
+        showToast('هەڵەیە کچم جوان بیربکەرەوە 😏');
+        pinInput.value = '';
+        pinInput.focus();
       }
     }
-    audioBtn.addEventListener('click', () => toggleAudio(false));
+    pinBtn.addEventListener('click', checkPin);
+    pinInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') checkPin(); });
 
-    // کردنەوەی کۆد
-    function unlock() {
-      if (pinInput.value.trim() === PIN) {
-        pinError.textContent = '';
-        lockScreen.classList.add('hidden');
-        letterStage.classList.remove('hidden');
-        toggleAudio(true);
-      } else {
-        pinError.textContent = 'کۆدەکە هەڵەیە، دووبارە هەوڵ بدە.';
-      }
-    }
-    document.getElementById('unlockBtn').addEventListener('click', unlock);
-    pinInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') unlock(); });
-
-    // کردنەوەی زەرف بە دەست لێدان
-    let opened = false;
-    envelopeWrap.addEventListener('click', () => {
-      if (opened) return;
-      opened = true;
-      envelopeWrap.classList.add('open');
-      envelopeHint.style.opacity = '0';
+    // کردنەوەی زەرف بە مۆری مۆمی سوور
+    let envOpened = false;
+    luxEnvelope.addEventListener('click', () => {
+      if (envOpened) return;
+      envOpened = true;
+      luxEnvelope.classList.add('open');
       setTimeout(() => {
-        letterStage.classList.add('opened');
-      }, 320);
+        envelopeScreen.classList.add('fade-out');
+        mainStage.classList.remove('hidden');
+        setTimeout(() => envelopeScreen.classList.add('hidden'), 900);
+      }, 950);
     });
 
     // ژمارەی ڕۆژەکان لە ٢٨/٨/٢٠٢٣
     const startDate = new Date(2023, 7, 28, 0, 0, 0);
-    function updateDays() {
-      const diff = Math.max(0, Date.now() - startDate.getTime());
-      document.getElementById('daysCount').textContent = Math.floor(diff / 86400000);
-    }
-    updateDays();
-    setInterval(updateDays, 60000);
+    document.getElementById('daysCount').textContent = Math.max(0, Math.floor((Date.now() - startDate.getTime()) / 86400000));
 
-    // دروستکردنی گوڵی پۆلێنکراو و دوور لە تێکەڵبوون
-    const roseFlower = document.getElementById('roseFlower');
-    const rings = [
-      { count: 12, w: 96,  h: 132, dist: 92, color: 'linear-gradient(180deg, #df4879, #83173f)', z: 2, rotOffset: 0 },
-      { count: 9,  w: 84,  h: 112, dist: 64, color: 'linear-gradient(180deg, #f06d97, #9c1f4d)', z: 4, rotOffset: 18 },
-      { count: 6,  w: 70,  h: 88,  dist: 38, color: 'linear-gradient(180deg, #ff94b6, #b8295c)', z: 6, rotOffset: 34 }
-    ];
-
-    rings.forEach((ring) => {
-      const holder = document.createElement('div');
-      holder.className = 'petal-ring';
-      holder.style.zIndex = String(ring.z);
-      for (let i = 0; i < ring.count; i++) {
-        const deg = (360 / ring.count) * i + ring.rotOffset;
-        const leaf = document.createElement('div');
-        leaf.className = 'petal-leaf';
-        leaf.style.width = `${ring.w}px`;
-        leaf.style.height = `${ring.h}px`;
-        leaf.style.marginLeft = `${-ring.w / 2}px`;
-        leaf.style.marginTop = `${-ring.h}px`;
-        leaf.style.background = ring.color;
-        leaf.style.transform = `rotate(${deg}deg) translateY(${-ring.dist + ring.h * 0.48}px)`;
-        holder.appendChild(leaf);
-      }
-      roseFlower.appendChild(holder);
-    });
-
-    // ١٤٠ دەربڕینی "خۆشم دەوێی" بە زمانە جیاوازەکان
-    const baseLoves = [
-      'خۆشم دەوێی', 'I love you', 'Seni seviyorum', 'أحبك', "Je t'aime", 'Te amo', 'Ti amo',
-      'Ich liebe dich', 'Eu te amo', '愛してる', '사랑해', '我爱你', 'Я тебя люблю', "Σ'αγαπώ",
-      'Ik hou van jou', 'Jag älskar dig', 'Jeg elsker dig', 'Kocham cię', 'Miluji tě', 'Szeretlek',
-      'Te iubesc', 'Volim te', 'Ti ljubim', 'Mīlu tevi', 'Myliu tave', 'Aš tave myliu', 'Aloha au iā ʻoe',
-      'Ndagukunda', 'Nakupenda', 'Ek is lief vir jou', 'Ke a go rata', 'Ngiyakuthanda', 'Men seni sevaman',
-      'Men seni süýýärin', 'Seni söýýän', 'Mən səni sevirəm', 'Me qen ti', 'Të dua', 'Te quiero',
-      'Mahal kita', 'Aku cinta kamu', 'Saya sayang kamu', 'Anh yêu em', 'Phom rak khun', 'Chan rak khun',
-      'Main tumse pyaar karta hoon', 'Nannu ninnu premisthunnanu', 'Naan unnai kaadhalikkiren',
-      'Ami tomake bhalobashi', 'Hu tne prem karu chu', 'Me tuma prem korta', 'Tumi mok bhal pao',
-      'Ma taa mayaa gartha', 'Maile timilai maya garchu', 'Mama oyata adarei', 'Minä rakastan sinua',
-      'Ég elska þig', 'Tá grá agam duit', 'Rwy’n dy garu di', 'Tha gaol agam ort', 'Ina son ki',
-      'Ana bhebak', 'Bhebbak', 'Bahebak', 'Nhebbek', 'Nhabek', 'Nihibak', 'Bahibak', 'Kimi ga suki',
-      'Daisuki', 'Wo ai ni', 'Aroha nui', 'Kia ora', 'Ke a rata', 'Ndiyakuthanda', 'Ndinokuda',
-      'Te amo mucho', 'Je t’adore', 'Ti voglio bene', 'Amo-te', 'Ich hab dich lieb', 'Ez ji te hez dikim'
-    ];
-
-    const langOrbit = document.getElementById('langOrbit');
-    const totalLangs = 140;
-    for (let i = 0; i < totalLangs; i++) {
-      const el = document.createElement('span');
-      el.className = 'lang-word';
-      el.textContent = baseLoves[i % baseLoves.length];
-      const deg = (360 / totalLangs) * i;
-      const ringOffset = i % 2 === 0 ? -46 : -50;
-      el.style.transform = `translate(-50%, -50%) rotate(${deg}deg) translateY(${ringOffset}%)`;
-      langOrbit.appendChild(el);
-    }
-
-    document.getElementById('nextBtn').addEventListener('click', () => {
-      letterStage.classList.add('hidden');
-      flowerScreen.classList.remove('hidden');
-    });
-
-    // باکگراوندی شەو و گوڵ
-    const canvas = document.getElementById('sky');
+    // کەنڤاسی یارییە ئاگرییەکان و ئەستێرەکان
+    const canvas = document.getElementById('fx');
     const ctx = canvas.getContext('2d');
+    let W = window.innerWidth, H = window.innerHeight;
+    let particles = [];
     let stars = [];
-    let flowers = [];
 
     function resize() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      stars = Array.from({ length: 65 }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height * 0.78,
-        r: Math.random() * 1.8 + 0.5,
-        a: Math.random()
-      }));
-      flowers = Array.from({ length: Math.max(16, Math.floor(canvas.width / 36)) }, (_, i) => ({
-        x: (i + 0.5) * (canvas.width / Math.max(16, Math.floor(canvas.width / 36))),
-        stemH: 60 + Math.random() * 55,
-        sway: Math.random() * Math.PI * 2,
-        color: Math.random() > 0.35 ? '#ff9ebb' : '#fff0f5'
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+      stars = Array.from({ length: 85 }, () => ({
+        x: Math.random() * W,
+        y: Math.random() * H * 0.85,
+        r: Math.random() * 1.4 + 0.3,
+        a: Math.random() * Math.PI * 2
       }));
     }
     resize();
     window.addEventListener('resize', resize);
 
-    function draw(t) {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    function createBurst(x, y, color) {
+      const count = 75;
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 5.2 + 1.4;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          decay: Math.random() * 0.015 + 0.01,
+          color,
+          size: Math.random() * 2.4 + 1
+        });
+      }
+    }
+
+    function animate(t) {
+      ctx.fillStyle = 'rgba(7, 9, 19, 0.22)';
+      ctx.fillRect(0, 0, W, H);
+
       stars.forEach((s) => {
-        const alpha = 0.35 + 0.65 * Math.abs(Math.sin(t * 0.0015 + s.a * 6));
-        ctx.fillStyle = `rgba(255,255,255,${alpha})`;
+        const a = 0.25 + 0.6 * Math.abs(Math.sin(t * 0.0012 + s.a));
+        ctx.fillStyle = `rgba(255, 244, 214, ${a})`;
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
         ctx.fill();
       });
 
-      const moonX = canvas.width * 0.82;
-      const moonY = canvas.height * 0.2;
-      ctx.fillStyle = 'rgba(255, 244, 194, 0.16)';
-      ctx.beginPath();
-      ctx.arc(moonX, moonY, 56, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#fff3c4';
-      ctx.beginPath();
-      ctx.arc(moonX, moonY, 34, 0, Math.PI * 2);
-      ctx.fill();
-
-      flowers.forEach((f) => {
-        const sway = Math.sin(t * 0.0018 + f.sway) * 8;
-        const baseY = canvas.height;
-        const tipX = f.x + sway;
-        const tipY = baseY - f.stemH;
-
-        ctx.strokeStyle = '#5c8d6b';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(f.x, baseY);
-        ctx.quadraticCurveTo(f.x, baseY - f.stemH * 0.5, tipX, tipY);
-        ctx.stroke();
-
-        for (let p = 0; p < 5; p++) {
-          const ang = (p * Math.PI * 2) / 5;
-          ctx.fillStyle = f.color;
-          ctx.beginPath();
-          ctx.arc(tipX + Math.cos(ang) * 6, tipY + Math.sin(ang) * 6, 5, 0, Math.PI * 2);
-          ctx.fill();
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.045;
+        p.vx *= 0.985;
+        p.alpha -= p.decay;
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+          continue;
         }
-        ctx.fillStyle = '#ffd166';
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
         ctx.beginPath();
-        ctx.arc(tipX, tipY, 3.5, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(animate);
+    }
+    requestAnimationFrame(animate);
+
+    // داگیرساندنی یارییە ئاگرییەکان و پیشاندانی نامەکە
+    let launched = false;
+    fireworksDock.addEventListener('click', () => {
+      if (launched) return;
+      launched = true;
+      dockHint.style.opacity = '0';
+
+      const rockets = Array.from(document.querySelectorAll('.rocket'));
+      const colors = ['#f3e5ab', '#ff9ebb', '#d4af37', '#ffffff', '#ffd166'];
+
+      rockets.forEach((r, idx) => {
+        setTimeout(() => {
+          r.classList.add('launched');
+          const bx = W * (0.2 + idx * 0.15);
+          const by = H * (0.16 + (idx % 2) * 0.12);
+          setTimeout(() => {
+            createBurst(bx, by, colors[idx % colors.length]);
+            createBurst(bx + (Math.random() * 50 - 25), by + 20, '#ffffff');
+          }, 680);
+        }, idx * 320);
       });
 
-      requestAnimationFrame(draw);
-    }
-    requestAnimationFrame(draw);
+      // دوای تەقینەوەی یارییە ئاگرییەکان نامەکە دێتە سەر شاشە
+      setTimeout(() => {
+        letterContainer.classList.add('show');
+        // دوو تەقینەوەی بچووکیش لە دواوە بۆ جوانی
+        setTimeout(() => createBurst(W * 0.25, H * 0.22, '#d4af37'), 500);
+        setTimeout(() => createBurst(W * 0.75, H * 0.2, '#f3e5ab'), 950);
+      }, 2200);
+    });
   </script>
 </body>
 </html>
